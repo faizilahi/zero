@@ -1,0 +1,109 @@
+body.v2 {
+  --paper: #f4fbf7;
+  --ink: #14241c;
+  --muted: #4d6a5c;
+  background:
+    linear-gradient(180deg, #f7fff9 0%, #eef8f2 40%, #fff6ef 100%);
+}
+.atelier {
+  padding: 110px 28px 80px;
+  min-height: 100vh;
+}
+.atelier-hero {
+  max-width: 920px;
+  margin: 0 auto 28px;
+}
+.atelier-hero .kicker { color: #0f766e; }
+.atelier-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 6px 0 8px;
+  font-weight: 600;
+}
+.board-wrap {
+  overflow: auto;
+  padding-bottom: 20px;
+  cursor: grab;
+}
+.board-wrap:active { cursor: grabbing; }
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(210px, 1fr);
+  gap: 14px;
+  min-width: 1680px;
+  padding: 8px 4px 40px;
+}
+.lane {
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(20,36,28,.08);
+  border-radius: 28px;
+  padding: 16px 14px 18px;
+  min-height: 640px;
+  position: relative;
+}
+.lane.crown {
+  background:
+    linear-gradient(180deg, rgba(255,105,75,.16), rgba(255,255,255,.8) 38%);
+  border: 2px solid rgba(255,105,75,.45);
+  box-shadow: 0 24px 60px rgba(255,105,75,.18);
+  min-width: 280px;
+  transform: translateY(-8px);
+}
+.lane h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lane p { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: flex-start;
+}
+.sticker {
+  width: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: grab;
+  user-select: none;
+}
+.sticker span {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+.sticker.dim { opacity: 0.2; }
+.queen-card {
+  width: 100%;
+  border-radius: 22px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid rgba(255,105,75,.25);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.queen-card .icon-badge {
+  width: 72px; height: 72px; margin: 0 auto 8px;
+  background: #FF694B;
+}
+.queen-card .icon-badge img { filter: brightness(0) invert(1); }
+.queen-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+.flow-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FF694B;
+  text-align: center;
+  margin: 8px 0;
+}

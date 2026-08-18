@@ -1,0 +1,31 @@
+body.v3 {
+  --paper: #f4f1ff;
+  --ink: #22183a;
+  --muted: #6b5f86;
+  background:
+    radial-gradient(800px 500px at 50% 45%, #ffffff 0%, transparent 60%),
+    radial-gradient(600px 400px at 10% 20%, #dbe7ff 0%, transparent 55%),
+    radial-gradient(500px 400px at 90% 80%, #f5d9ff 0%, transparent 50%),
+    #f3efff;
+}
+.constellation { height: 100vh; position: relative; }
+#graph { width: 100%; height: 100%; display: block; }
+.v3-lockup {
+  position: absolute;
+  top: 96px;
+  left: 36px;
+  z-index: 6;
+  max-width: 380px;
+  pointer-events: none;
+}
+.v3-lockup .kicker { color: #6d28d9; }
+.v3-lockup h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 6px 0 8px;
+  font-weight: 600;
+}
+.v3-lockup p { margin: 0; color: var(--muted); }
+node { cursor: pointer; }

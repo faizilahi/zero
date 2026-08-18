@@ -1,0 +1,90 @@
+body.v5 {
+  --paper: #fff5f8;
+  --ink: #3b1d2a;
+  --muted: #8a5b6c;
+  background:
+    radial-gradient(700px 480px at 50% 48%, #fff 0%, transparent 58%),
+    radial-gradient(500px 360px at 80% 15%, #ffe7a3 0%, transparent 50%),
+    radial-gradient(520px 380px at 12% 80%, #ffd0e4 0%, transparent 55%),
+    #fff3f6;
+}
+.kingdom { min-height: 100vh; padding: 108px 20px 40px; }
+.kingdom-hero { text-align: center; max-width: 760px; margin: 0 auto 8px; }
+.kingdom-hero .kicker { color: #be185d; }
+.kingdom-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin: 8px 0;
+  font-weight: 600;
+}
+.map {
+  position: relative;
+  width: min(1180px, 100%);
+  height: 760px;
+  margin: 10px auto 0;
+}
+.realm {
+  position: absolute;
+  border-radius: 42% 58% 50% 50% / 48% 44% 56% 52%;
+  background: rgba(255,255,255,.62);
+  border: 1.5px solid rgba(59,29,42,.08);
+  padding: 16px 12px 12px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.realm:hover { transform: scale(1.03); box-shadow: 0 18px 40px rgba(59,29,42,.08); z-index: 4; }
+.realm h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.realm .icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+}
+.castle {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 30%, #fff 0%, #ffe3c4 30%, #FF694B 78%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+  z-index: 6;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 16px rgba(255,105,75,.12),
+    0 28px 60px rgba(190,24,93,.18);
+  animation: pulse 4.5s ease-in-out infinite;
+}
+.castle img { width: 54px; height: 54px; filter: brightness(0) invert(1); }
+.castle strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin-top: 4px;
+}
+.castle small { opacity: .9; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.road {
+  position: absolute;
+  left: 50%; top: 46%;
+  width: 2px;
+  height: 120px;
+  background: linear-gradient(#FF694B, transparent);
+  transform-origin: top center;
+  opacity: 0.35;
+  z-index: 1;
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dbt Court — pick a design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,560&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body class="home">
+  <div class="grain"></div>
+  <div class="home-wrap">
+    <header class="home-hero">
+      <div class="kicker">Light · Adobe / Canva studio · interactive</div>
+      <h1>Five pictures of the<br>modern data stack.<br><em>One Queen.</em></h1>
+      <p class="lede">
+        APIs to warehouses to BI to AI — every hyperscaler, every enterprise dinosaur,
+        every startup tool. All of them orbit <b>dbt</b>. Pick a design, play with it,
+        screenshot it, post it.
+      </p>
+    </header>
+    <div class="stats">
+      <div class="stat"><b id="n-tools">—</b><span>tools & platforms</span></div>
+      <div class="stat"><b>10</b><span>layers, APIs → AI</span></div>
+      <div class="stat"><b>5</b><span>light design systems</span></div>
+      <div class="stat"><b>1</b><span>crown · dbt</span></div>
+    </div>
+
+    <section class="grid">
+      <a class="card" href="v1-coronation.html">
+        <div class="swatch" style="background:linear-gradient(145deg,#fff3e6,#ffd0b5 50%,#ffb199)">♛</div>
+        <div class="body">
+          <h3>01 Coronation</h3>
+          <p>Ivory, coral, gold. A living solar system. Drag to rotate. dbt is the sun every crest orbits.</p>
+        </div>
+      </a>
+      <a class="card" href="v2-atelier.html">
+        <div class="swatch" style="background:linear-gradient(145deg,#e8fff3,#d9f5e6 40%,#ffe2d1)">▦</div>
+        <div class="body">
+          <h3>02 Atelier</h3>
+          <p>Mint & peach Figma board. Swimlanes from API to AI. The transform lane is wider, gold, and crowned.</p>
+        </div>
+      </a>
+      <a class="card" href="v3-constellation.html">
+        <div class="swatch" style="background:linear-gradient(145deg,#efe9ff,#dbe7ff 45%,#f7dfff)">✦</div>
+        <div class="body">
+          <h3>03 Constellation</h3>
+          <p>Lilac & sky. Interactive star graph. Zoom, drag nodes — every spoke is wired to the Queen.</p>
+        </div>
+      </a>
+      <a class="card" href="v4-editorial.html">
+        <div class="swatch" style="background:linear-gradient(145deg,#fff6ea,#ffd8bd 50%,#e7efd6)">✎</div>
+        <div class="body">
+          <h3>04 Editorial</h3>
+          <p>Terracotta magazine spread. Canva stickers you can drag. Scatter or regroup around dbt.</p>
+        </div>
+      </a>
+      <a class="card" href="v5-kingdom.html">
+        <div class="swatch" style="background:linear-gradient(145deg,#ffe8f0,#ffd0e2 40%,#ffe7a8)">♜</div>
+        <div class="body">
+          <h3>05 Kingdom</h3>
+          <p>Blush, gold, rose. Nine realms, one castle. Hyperscalers are land. dbt is the keep.</p>
+        </div>
+      </a>
+    </section>
+
+    <section class="writeup" id="writeup">
+      <div class="kicker">Short write-up · copy for LinkedIn</div>
+      <h2>dbt is not a tool. It is the Queen of the stack.</h2>
+      <article>
+        <p>APIs create events. Kafka moves them. Informatica, Fivetran, and Airbyte bring the harvest in. AWS, Azure, and GCP rent the land. Snowflake, Databricks, BigQuery, Fabric, ClickHouse, and Iceberg store the grain. Looker, Tableau, Power BI, Hex, Omni, and Lightdash serve the court. OpenAI, Cortex, and Mosaic want a seat at the table.</p>
+        <p>None of that is the product.</p>
+        <p>The product is trusted transformation: Git, tests, contracts, documentation, mesh, and a semantic layer both humans and models can drink from. That seat has a name. <b>dbt.</b></p>
+        <p>Ingest without dbt is plumbing. BI without dbt is decoration. AI without dbt is confident fiction.</p>
+        <p>I work this court every day — enterprise CDC on one side, copilots on the other, dbt in the middle wearing the crown.</p>
+      </article>
+      <div class="actions">
+        <button class="btn" id="copy-long">Copy write-up</button>
+        <button class="btn ghost" id="copy-caption">Copy LinkedIn caption</button>
+      </div>
+      <div class="caption" id="caption">Every technology in the modern data stack is a supporting actor.
+
+APIs. Kafka. Informatica. Fivetran. Airbyte.
+AWS, Azure, GCP.
+Snowflake, Databricks, BigQuery, Fabric, Iceberg.
+Looker, Tableau, Power BI, Hex, Omni.
+OpenAI, Cortex, Mosaic.
+
+The Queen sits in transformation.
+
+dbt turned SQL into software — tests, contracts, docs, mesh, metrics.
+That is why AI can be trusted on top of it.
+
+Ingest without dbt is plumbing.
+BI without dbt is decoration.
+AI without dbt is confident fiction.
+
+#dbt #DataEngineering #AnalyticsEngineering #Snowflake #Databricks #Informatica #AIDataEngineer</div>
+    </section>
+  </div>
+  <script src="js/stack.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.body.insertAdjacentHTML("afterbegin", navHTML("index.html"));
+    document.getElementById("n-tools").textContent = STACK.tools.length;
+    const longCopy = document.querySelector(".writeup article").innerText;
+    const cap = document.getElementById("caption").innerText;
+    const toast = (btn, ok) => { btn.textContent = ok; setTimeout(() => (btn.textContent = btn.dataset.label), 1400); };
+    const copy = async (text, btn) => {
+      try { await navigator.clipboard.writeText(text); toast(btn, "Copied"); }
+      catch { toast(btn, "Select & copy"); }
+    };
+    const b1 = document.getElementById("copy-long");
+    const b2 = document.getElementById("copy-caption");
+    b1.dataset.label = b1.textContent;
+    b2.dataset.label = b2.textContent;
+    b1.onclick = () => copy(longCopy, b1);
+    b2.onclick = () => copy(cap, b2);
+  </script>
+</body>
+</html>
