@@ -3,15 +3,11 @@
     `https://cdn.simpleicons.org/${slug}/${String(hex).replace("#", "")}`;
   const FAV = (domain) =>
     `https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(domain)}`;
-  const CLEARBIT = (domain) => `https://logo.clearbit.com/${domain}`;
 
   window.iconSources = function iconSources(tool) {
     const out = [];
     if (tool.icon) out.push(SIMPLE(tool.icon, tool.color || "1c1917"));
-    if (tool.domain) {
-      out.push(CLEARBIT(tool.domain));
-      out.push(FAV(tool.domain));
-    }
+    if (tool.domain) out.push(FAV(tool.domain));
     return out;
   };
 

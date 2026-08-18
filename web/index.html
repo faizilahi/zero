@@ -105,6 +105,7 @@ AI without dbt is confident fiction.
   <script>
     document.body.insertAdjacentHTML("afterbegin", navHTML("index.html"));
     document.getElementById("n-tools").textContent = STACK.tools.length;
+    wireSearch((hit) => openDrawer(hit));
     const longCopy = document.querySelector(".writeup article").innerText;
     const cap = document.getElementById("caption").innerText;
     const toast = (btn, ok) => { btn.textContent = ok; setTimeout(() => (btn.textContent = btn.dataset.label), 1400); };

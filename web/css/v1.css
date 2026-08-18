@@ -79,8 +79,11 @@ body.v1 {
   font-weight: 700;
   white-space: nowrap;
   color: var(--ink);
-  opacity: 0.78;
+  opacity: 0;
   pointer-events: none;
+  background: rgba(255,246,236,.92);
+  padding: 2px 6px;
+  border-radius: 999px;
 }
 .node:hover { z-index: 9; filter: drop-shadow(0 10px 16px rgba(255,105,75,.25)); }
 .node:hover .label { opacity: 1; }

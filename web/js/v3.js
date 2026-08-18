@@ -39,11 +39,27 @@
 
   const sim = d3
     .forceSimulation(nodes)
-    .force("link", d3.forceLink(links).id((d) => d.id).distance((d) => (d.layer === "transform" ? 90 : 150 + Math.random() * 80)).strength(0.35))
-    .force("charge", d3.forceManyBody().strength((d) => (d.id === "dbt" ? -420 : -38)))
+    .force(
+      "link",
+      d3
+        .forceLink(links)
+        .id((d) => d.id)
+        .distance((d) => (d.layer === "transform" ? 110 : 190))
+        .strength(0.28)
+    )
+    .force("charge", d3.forceManyBody().strength((d) => (d.id === "dbt" ? -640 : -52)))
     .force("center", d3.forceCenter(width / 2, height * 0.52))
-    .force("collide", d3.forceCollide().radius((d) => d.r + 10))
-    .force("radial", d3.forceRadial((d) => (d.id === "dbt" ? 0 : 220 + (d.tool.royal ? 40 : 90)), width / 2, height * 0.52).strength(0.12));
+    .force("collide", d3.forceCollide().radius((d) => d.r + 14))
+    .force(
+      "radial",
+      d3
+        .forceRadial(
+          (d) => (d.id === "dbt" ? 0 : d.tool.royal ? 140 : 250 + (d.r % 3) * 36),
+          width / 2,
+          height * 0.52
+        )
+        .strength(0.28)
+    );
 
   const link = g
     .append("g")
@@ -116,12 +132,13 @@
   });
 
   node
+    .filter((d) => d.id === "dbt")
     .append("text")
-    .text((d) => (d.id === "dbt" ? "♛  dbt  ·  Queen" : d.tool.name))
-    .attr("y", (d) => d.r + 14)
+    .text("♛  dbt  ·  Queen")
+    .attr("y", (d) => d.r + 18)
     .attr("text-anchor", "middle")
     .attr("fill", "#22183a")
-    .attr("font-size", (d) => (d.id === "dbt" ? 13 : 9))
+    .attr("font-size", 14)
     .attr("font-weight", 700)
     .attr("pointer-events", "none");
 
