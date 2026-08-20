@@ -1,0 +1,87 @@
+reject_title_patterns:
+  - frontend
+  - front-end
+  - front end
+  - ux designer
+  - ui designer
+  - product designer
+  - graphic designer
+  - desktop support
+  - help desk
+  - helpdesk
+  - service desk
+  - network technician
+  - network admin
+  - manual qa
+  - qa tester
+  - quality assurance analyst
+  - data entry
+  - receptionist
+  - recruiter
+  - talent acquisition
+  - account executive
+  - sales development
+  - customer success manager
+  - sap functional
+  - sap fico
+  - sap mm
+  - cybersecurity analyst
+  - soc analyst
+  - information security analyst
+  - java developer
+  - java software engineer
+  - .net developer
+  - c# developer
+  - ios engineer
+  - android engineer
+  - mobile engineer
+  - php developer
+  - wordpress
+  - intern
+  - internship
+  - student
+  - new graduate
+  - new grad
+  - bootcamp
+  - marketing
+  - brand manager
+  - sales manager
+  - account executive
+  - cabin clean
+  - email developer
+  - copywriter
+  - content writer
+  - recruiter
+  - talent acquisition
+
+reject_unless_data_context:
+  - software engineer
+  - backend engineer
+  - full stack
+  - fullstack
+  - dba
+  - database administrator
+  - bi analyst
+  - business analyst
+  - data analyst
+  - security engineer
+
+data_context_keywords:
+  - snowflake
+  - dbt
+  - databricks
+  - spark
+  - pyspark
+  - kafka
+  - airflow
+  - fivetran
+  - bigquery
+  - redshift
+  - data warehouse
+  - data platform
+  - etl
+  - elt
+  - lakehouse
+  - cortex
+  - data pipeline
+  - analytics engineer

@@ -1,0 +1,89 @@
+candidate:
+  name: Faiz Elahi
+  country: US
+  location: Princeton, New Jersey
+  timezone: America/New_York
+  sponsorship_required: false
+  work_authorization: J-2 EAD / No sponsorship needed
+  years_experience: 11
+  seniority_targets:
+    - Senior
+    - Lead
+    - Staff
+    - Principal
+    - Architect
+    - Senior Consultant
+    - Technical Lead
+  resume_path: data/resume/faiz_elahi_resume.md
+  profile_path: data/candidate_profile.json
+
+search:
+  remote_only: true
+  country: US
+  max_age_days: 14
+  preferred_age_days: 3
+  include_contract: true
+  include_full_time: true
+  include_c2c: true
+  include_w2: true
+  max_jobs_per_provider: 2000
+  concurrency: 6
+  request_delay_seconds: 0.15
+
+schedule:
+  timezone: America/New_York
+  morning: "08:00"
+  evening: "18:00"
+
+thresholds:
+  minimum_fit_score: 65
+  notification_score: 72
+  urgent_score: 93
+  remote_confidence: 70
+  title_relevance: 45
+
+results:
+  max_notification_jobs: 20
+  max_report_jobs: 50
+  reports_dir: reports
+  database_path: data/jobs.db
+
+urgent:
+  enabled: true
+  min_fit_score: 93
+  min_salary: 180000
+  posted_within_hours: 24
+  high_c2c_hourly: 90
+
+providers:
+  greenhouse:
+    enabled: true
+  lever:
+    enabled: true
+  ashby:
+    enabled: true
+  smartrecruiters:
+    enabled: true
+  remotive:
+    enabled: true
+  remoteok:
+    enabled: true
+  jobicy:
+    enabled: true
+
+notifications:
+  email:
+    enabled: true
+  telegram:
+    enabled: true
+  slack:
+    enabled: true
+  discord:
+    enabled: true
+  desktop:
+    enabled: false
+
+llm:
+  enabled: false
+  provider: none
+  max_jobs_to_enrich: 25

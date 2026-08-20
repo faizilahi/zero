@@ -1,0 +1,181 @@
+highest_priority:
+  - Senior Data Engineer
+  - Lead Data Engineer
+  - Staff Data Engineer
+  - Principal Data Engineer
+  - Data Engineering Lead
+  - AI Data Engineer
+  - Senior AI Data Engineer
+  - Generative AI Data Engineer
+  - GenAI Data Engineer
+  - Data + AI Engineer
+  - AI Platform Engineer
+  - Data Platform Engineer
+  - Senior Data Platform Engineer
+  - Analytics Engineer
+  - Senior Analytics Engineer
+  - Lead Analytics Engineer
+  - Principal Analytics Engineer
+  - Analytics Platform Engineer
+  - Cloud Data Engineer
+  - Senior Cloud Data Engineer
+  - Data Warehouse Engineer
+  - Senior Data Warehouse Engineer
+  - Snowflake Engineer
+  - Senior Snowflake Engineer
+  - Snowflake Data Engineer
+  - Snowflake Developer
+  - Snowflake Architect
+  - Snowflake Platform Engineer
+  - Snowflake AI Engineer
+  - Cortex AI Engineer
+  - Cortex Agent Engineer
+  - Databricks Engineer
+  - Databricks Data Engineer
+  - Databricks Platform Engineer
+  - Lakehouse Engineer
+  - Data Lakehouse Engineer
+  - BigQuery Data Engineer
+  - GCP Data Engineer
+  - AWS Data Engineer
+  - Azure Data Engineer
+  - Microsoft Fabric Engineer
+  - Data Integration Engineer
+  - Senior Data Integration Engineer
+  - ETL Engineer
+  - ELT Engineer
+  - CDC Engineer
+  - Data Pipeline Engineer
+  - Data Infrastructure Engineer
+  - Data Solutions Architect
+  - Cloud Data Architect
+  - Data Architect
+  - AI Data Architect
+  - AI Solutions Architect
+  - Generative AI Engineer
+  - RAG Engineer
+  - LLM Data Engineer
+  - ML Data Engineer
+  - MLOps Engineer
+  - AI/ML Platform Engineer
+
+title_keywords:
+  strong:
+    - data engineer
+    - analytics engineer
+    - data platform
+    - data warehouse
+    - snowflake
+    - databricks
+    - lakehouse
+    - elt
+    - etl
+    - data architect
+    - analytics architect
+    - data integration
+    - data pipeline
+    - cortex
+    - genai data
+    - ai data
+    - ml data
+    - mlops
+    - bigquery
+    - redshift
+    - fabric
+  supporting:
+    - software engineer
+    - platform engineer
+    - backend engineer
+    - cloud engineer
+    - solutions architect
+    - integration engineer
+    - infrastructure engineer
+
+categories:
+  DATA_ENGINEERING:
+    - data engineer
+    - data pipeline
+    - elt
+    - etl
+    - cdc
+  ANALYTICS_ENGINEERING:
+    - analytics engineer
+    - dbt
+    - semantic layer
+  AI_DATA_ENGINEERING:
+    - ai data
+    - genai
+    - generative ai
+    - llm data
+    - rag
+    - cortex
+  DATA_PLATFORM:
+    - data platform
+    - lakehouse
+    - data infrastructure
+  DATA_ARCHITECTURE:
+    - data architect
+    - data warehouse architect
+    - solutions architect
+  DATA_INTEGRATION:
+    - data integration
+    - fivetran
+    - hvr
+    - airbyte
+    - cdc
+  SNOWFLAKE:
+    - snowflake
+    - snowpark
+    - snowpipe
+    - cortex
+  DATABRICKS:
+    - databricks
+    - delta lake
+    - unity catalog
+    - pyspark
+  CLOUD_DATA:
+    - bigquery
+    - redshift
+    - synapse
+    - fabric
+    - glue
+  MLOPS:
+    - mlops
+    - ml platform
+    - feature store
+  GENAI_DATA:
+    - langgraph
+    - langchain
+    - rag
+    - vector
+    - agentic
+
+seniority_positive:
+  - senior
+  - sr.
+  - sr
+  - lead
+  - staff
+  - principal
+  - architect
+  - consultant
+  - specialist
+  - ii
+  - iii
+  - iv
+
+seniority_negative:
+  - intern
+  - internship
+  - junior
+  - jr.
+  - jr
+  - entry level
+  - entry-level
+  - new graduate
+  - new grad
+  - graduate
+  - apprentice
+  - associate 0
+  - 0-2 years
+  - 0–2 years
