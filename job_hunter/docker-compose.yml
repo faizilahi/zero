@@ -1,0 +1,31 @@
+services:
+  job-hunter:
+    build: .
+    working_dir: /app
+    command: python -m app.main scheduler
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./config.yaml:/app/config.yaml
+      - ./config:/app/config
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    working_dir: /app
+    command: python -m app.main dashboard
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./config.yaml:/app/config.yaml
+      - ./config:/app/config
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+    profiles:
+      - dashboard

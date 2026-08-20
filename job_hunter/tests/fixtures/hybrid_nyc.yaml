@@ -1,0 +1,9 @@
+# TEST DATA — hybrid on-site role that must be rejected.
+
+title: Data Engineer
+company: TEST DATA Hybrid Inc
+location: New York, NY
+workplace_type: hybrid
+description: |
+  TEST DATA. Hybrid role, 3 days a week in office in Manhattan.
+  Must commute regularly. Snowflake and Python preferred.

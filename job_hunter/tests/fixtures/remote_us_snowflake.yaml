@@ -1,0 +1,20 @@
+# TEST DATA — not a real job posting. Used only for unit tests.
+
+title: Senior Snowflake Data Engineer
+company: TEST DATA Corp
+location: Remote — United States
+workplace_type: remote
+employment_type: Full-time
+description: |
+  TEST DATA. This is not a real job.
+
+  We are hiring a Senior Snowflake Data Engineer (US Remote).
+
+  Requirements:
+  - Snowflake, dbt Core, Python, SQL, Fivetran, Airflow
+  - Data modeling, ELT, CDC, Snowpipe, Dynamic Tables
+  - Authorized to work in the United States without sponsorship
+
+  Compensation: $175,000–$215,000 plus bonus.
+  Posted: today. Fully remote within the United States.
+salary_text: "$175,000–$215,000"

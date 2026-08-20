@@ -18,3 +18,16 @@ logs/
 *.log
 *.pyc
 __pycache__/
+
+# job hunter runtime / secrets
+job_hunter/.env
+job_hunter/.venv/
+job_hunter/data/*.db
+job_hunter/data/*.db-journal
+job_hunter/data/candidate_profile.json
+job_hunter/logs/
+job_hunter/reports/*.md
+job_hunter/reports/*.json
+job_hunter/reports/*.csv
+job_hunter/reports/*.html
+job_hunter/.pytest_cache/

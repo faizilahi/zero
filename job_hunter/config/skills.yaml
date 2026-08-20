@@ -1,0 +1,194 @@
+tier_1:
+  weight: 1.0
+  skills:
+    - Snowflake
+    - Snowflake Cortex AI
+    - Cortex Agents
+    - Cortex Analyst
+    - Cortex Search
+    - Cortex Code
+    - Snowpark
+    - Snowpipe
+    - Snowflake Streams
+    - Snowflake Tasks
+    - Dynamic Tables
+    - Secure Data Sharing
+    - Snowflake RBAC
+    - Dynamic Masking
+    - Row-Level Security
+    - Snowflake FinOps
+    - dbt Core
+    - dbt Cloud
+    - dbt
+    - Jinja
+    - dbt macros
+    - dbt testing
+    - dbt CI/CD
+    - dbt semantic models
+    - dbt exposures
+    - Python
+    - SQL
+    - Data Engineering
+    - Analytics Engineering
+    - Data Warehousing
+    - Data Modeling
+    - ELT
+    - ETL
+    - CDC
+    - Data Pipelines
+    - Data Platforms
+
+tier_2:
+  weight: 0.75
+  skills:
+    - Databricks
+    - Delta Lake
+    - Unity Catalog
+    - Databricks Workflows
+    - Mosaic AI
+    - Databricks Genie
+    - Spark
+    - PySpark
+    - Fivetran
+    - HVR
+    - Airbyte
+    - Airflow
+    - Google Cloud Composer
+    - Prefect
+    - Dagster
+    - Kafka
+    - Confluent
+    - BigQuery
+    - GCS
+    - Dataflow
+    - Apache Beam
+    - Vertex AI
+    - AWS S3
+    - Glue
+    - Redshift
+    - Athena
+    - Lambda
+    - Step Functions
+    - EMR
+    - Azure
+    - ADF
+    - ADLS
+    - Synapse
+    - Azure Databricks
+    - Microsoft Fabric
+
+tier_3:
+  weight: 0.45
+  skills:
+    - Palantir AIP
+    - Palantir Foundry
+    - Ontology
+    - Pipeline Builder
+    - AIP Agents
+    - LangChain
+    - LangGraph
+    - RAG
+    - Vector databases
+    - Pinecone
+    - Weaviate
+    - Chroma
+    - pgvector
+    - Coalesce
+    - Matillion
+    - SnapLogic
+    - Dell Boomi
+    - Rivery
+    - Integrate.io
+    - Apache Iceberg
+    - Trino
+    - Presto
+    - Starburst
+    - DuckDB
+    - MotherDuck
+    - Terraform
+    - GitHub Actions
+    - CI/CD
+    - Power BI
+    - Looker
+    - Tableau
+    - Sigma
+
+legacy_modernization:
+  weight: 0.35
+  skills:
+    - Oracle
+    - Oracle Exadata
+    - Oracle EBS
+    - Oracle HCM
+    - SQL Server
+    - SSIS
+    - IBM DataStage
+    - IBM Db2
+    - Netezza
+    - Informatica
+    - Teradata
+    - PostgreSQL
+    - MySQL
+    - MongoDB
+    - Cassandra
+    - SAP
+    - Hadoop
+    - HDFS
+    - Hive
+
+aliases:
+  snowflake cortex: Snowflake Cortex AI
+  cortex ai: Snowflake Cortex AI
+  cortex agent: Cortex Agents
+  cortex agents: Cortex Agents
+  coco: Cortex Code
+  dbt cloud: dbt Cloud
+  dbt core: dbt Core
+  data build tool: dbt
+  fivetran hvr: HVR
+  hvr: HVR
+  pyspark: PySpark
+  apache spark: Spark
+  apache kafka: Kafka
+  apache airflow: Airflow
+  google bigquery: BigQuery
+  google cloud storage: GCS
+  gcs: GCS
+  gcp: BigQuery
+  amazon s3: AWS S3
+  s3: AWS S3
+  aws glue: Glue
+  amazon redshift: Redshift
+  azure data factory: ADF
+  azure data lake: ADLS
+  synapse analytics: Synapse
+  ms fabric: Microsoft Fabric
+  fabric: Microsoft Fabric
+  langchain: LangChain
+  langgraph: LangGraph
+  retrieval augmented generation: RAG
+  change data capture: CDC
+  elt/etl: ELT
+  etl/elt: ELT
+  snowpark python: Snowpark
+  row access policies: Row-Level Security
+  row level security: Row-Level Security
+  dynamic data masking: Dynamic Masking
+  unity catalog: Unity Catalog
+  delta lake: Delta Lake
+  github actions: GitHub Actions
+  powerbi: Power BI
+  looker studio: Looker
+  palantir foundry: Palantir Foundry
+  palantir aip: Palantir AIP
+  apache iceberg: Apache Iceberg
+  apache beam: Apache Beam
+  cloud composer: Google Cloud Composer
+  dell boomi: Dell Boomi
+  boomi: Dell Boomi
+  sqlserver: SQL Server
+  t-sql: SQL Server
+  postgres: PostgreSQL
+  greenplum: PostgreSQL
+  datastage: IBM DataStage
+  exadata: Oracle Exadata
