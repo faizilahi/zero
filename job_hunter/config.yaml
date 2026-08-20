@@ -26,7 +26,7 @@ search:
   include_full_time: true
   include_c2c: true
   include_w2: true
-  max_jobs_per_provider: 500
+  max_jobs_per_provider: 2000
   concurrency: 6
   request_delay_seconds: 0.15
 
