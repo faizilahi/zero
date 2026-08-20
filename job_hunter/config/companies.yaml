@@ -4,6 +4,7 @@
 
 greenhouse:
   - { name: Snowflake, token: snowflake }
+  - { name: Snowflake Computing, token: snowflakecomputing }
   - { name: Databricks, token: databricks }
   - { name: Fivetran, token: fivetran }
   - { name: dbt Labs, token: dbtlabs }

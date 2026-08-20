@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class JobStatus(StrEnum):
@@ -66,6 +66,22 @@ class RawJob(BaseModel):
     salary_period: str | None = None
     is_remote_flag: bool | None = None
     raw: dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("employment_type", "workplace_type", "department", mode="before")
+    @classmethod
+    def _coerce_optional_str(cls, value: Any) -> str | None:
+        if value is None or value == "":
+            return None
+        if isinstance(value, dict):
+            for key in ("label", "name", "id", "value"):
+                if value.get(key):
+                    return str(value[key])
+            return None
+        if isinstance(value, list):
+            parts = [cls._coerce_optional_str(item) for item in value]
+            joined = ", ".join(part for part in parts if part)
+            return joined or None
+        return str(value)
 
 
 class CandidateProfile(BaseModel):

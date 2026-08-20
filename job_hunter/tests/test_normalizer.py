@@ -22,9 +22,23 @@ def test_normalize_job_fills_apply_url_and_text():
         title=" Senior Data Engineer ",
         source_url="https://example.test/jobs/1",
         description_html="<p>Python &amp; SQL</p>",
+        employment_type={"id": "permanent", "label": "Full-time"},
     )
     out = normalize_job(job)
     assert out.apply_url == job.source_url
     assert "Python" in out.description_text
     assert out.company == "TEST DATA Corp"
     assert normalize_title(out.title) == "senior data engineer"
+    assert out.employment_type == "Full-time"
+
+
+def test_employment_type_list_is_coerced():
+    job = RawJob(
+        provider="test",
+        external_id="2",
+        company="TEST DATA Corp",
+        title="Analytics Engineer",
+        source_url="https://example.test/jobs/2",
+        employment_type=["Full-Time"],
+    )
+    assert job.employment_type == "Full-Time"

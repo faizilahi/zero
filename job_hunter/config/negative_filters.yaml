@@ -43,6 +43,16 @@ reject_title_patterns:
   - new graduate
   - new grad
   - bootcamp
+  - marketing
+  - brand manager
+  - sales manager
+  - account executive
+  - cabin clean
+  - email developer
+  - copywriter
+  - content writer
+  - recruiter
+  - talent acquisition
 
 reject_unless_data_context:
   - software engineer

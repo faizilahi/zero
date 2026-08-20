@@ -6,6 +6,7 @@ from app.config import load_named_yaml
 from app.models import RawJob
 from app.processing.date_parser import parse_posted_at
 from app.processing.normalizer import html_to_text
+from app.processing.relevance import is_probably_relevant
 from app.providers.base import Provider
 from app.providers.http import ProviderHttpError
 from app.logging import get_logger
@@ -42,6 +43,9 @@ class GreenhouseProvider(Provider):
                 job_id = str(item.get("id") or item.get("internal_job_id") or "")
                 if not job_id:
                     continue
+                text = html_to_text(html)
+                if not is_probably_relevant(title, text):
+                    continue
                 jobs.append(
                     RawJob(
                         provider=self.name,
@@ -50,7 +54,7 @@ class GreenhouseProvider(Provider):
                         title=title,
                         location=location,
                         description_html=html,
-                        description_text=html_to_text(html),
+                        description_text=text,
                         source_url=item.get("absolute_url") or url,
                         apply_url=item.get("absolute_url"),
                         posted_at=parse_posted_at(item.get("first_published") or item.get("updated_at")),
@@ -58,6 +62,4 @@ class GreenhouseProvider(Provider):
                         raw={"board": token, "id": job_id},
                     )
                 )
-                if len(jobs) >= self.settings.search.max_jobs_per_provider:
-                    return jobs
-        return jobs
+        return jobs[: self.settings.search.max_jobs_per_provider]

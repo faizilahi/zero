@@ -12,22 +12,24 @@ from app.logging import get_logger
 log = get_logger("provider.remoteok")
 
 KEYWORDS = {
-    "data",
     "snowflake",
-    "dbt",
     "databricks",
+    "dbt",
     "spark",
-    "python",
+    "pyspark",
     "etl",
     "elt",
-    "analytics",
-    "warehouse",
+    "analytics engineer",
+    "data engineer",
+    "data warehouse",
+    "data platform",
     "airflow",
     "kafka",
     "bigquery",
     "redshift",
-    "ai",
-    "ml",
+    "fivetran",
+    "lakehouse",
+    "cortex",
 }
 
 

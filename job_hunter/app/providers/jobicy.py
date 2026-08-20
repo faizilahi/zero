@@ -5,6 +5,7 @@ from __future__ import annotations
 from app.models import RawJob
 from app.processing.date_parser import parse_posted_at
 from app.processing.normalizer import html_to_text
+from app.processing.relevance import is_probably_relevant
 from app.providers.base import Provider
 from app.providers.http import ProviderHttpError
 from app.logging import get_logger
@@ -36,12 +37,16 @@ class JobicyProvider(Provider):
                     continue
                 seen.add(job_id)
                 html = item.get("jobDescription") or item.get("description") or ""
+                title = item.get("jobTitle") or item.get("title") or ""
+                text = html_to_text(html)
+                if not is_probably_relevant(title, text):
+                    continue
                 jobs.append(
                     RawJob(
                         provider=self.name,
                         external_id=job_id,
                         company=item.get("companyName") or "Unknown",
-                        title=item.get("jobTitle") or item.get("title") or "",
+                        title=title,
                         location=item.get("jobGeo") or "Remote",
                         description_html=html,
                         description_text=html_to_text(html),

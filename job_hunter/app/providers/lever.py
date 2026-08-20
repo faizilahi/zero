@@ -6,6 +6,7 @@ from app.config import load_named_yaml
 from app.models import RawJob
 from app.processing.date_parser import parse_posted_at
 from app.processing.normalizer import html_to_text
+from app.processing.relevance import is_probably_relevant
 from app.providers.base import Provider
 from app.providers.http import ProviderHttpError
 from app.logging import get_logger
@@ -50,12 +51,15 @@ class LeverProvider(Provider):
                     salary_max = salary_range.get("max")
                     salary_text = f"{salary_min}-{salary_max} {salary_range.get('currency') or 'USD'}"
                 workplace = (item.get("workplaceType") or "").lower() or None
+                title = item.get("text") or ""
+                if not is_probably_relevant(title, text):
+                    continue
                 jobs.append(
                     RawJob(
                         provider=self.name,
                         external_id=f"{token}:{job_id}",
                         company=company,
-                        title=item.get("text") or "",
+                        title=title,
                         location=categories.get("location") or "",
                         description_html=html,
                         description_text=text,
@@ -78,6 +82,4 @@ class LeverProvider(Provider):
                         raw={"board": token, "id": job_id},
                     )
                 )
-                if len(jobs) >= self.settings.search.max_jobs_per_provider:
-                    return jobs
-        return jobs
+        return jobs[: self.settings.search.max_jobs_per_provider]

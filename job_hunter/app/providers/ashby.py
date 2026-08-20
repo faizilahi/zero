@@ -6,6 +6,7 @@ from app.config import load_named_yaml
 from app.models import RawJob
 from app.processing.date_parser import parse_posted_at
 from app.processing.normalizer import html_to_text
+from app.processing.relevance import is_probably_relevant
 from app.providers.base import Provider
 from app.providers.http import ProviderHttpError
 from app.logging import get_logger
@@ -65,6 +66,9 @@ class AshbyProvider(Provider):
                     location = ", ".join([location, *extras] if location else extras)
                 workplace = (item.get("workplaceType") or "").lower() or None
                 is_remote = item.get("isRemote")
+                title = item.get("title") or ""
+                if not is_probably_relevant(title, text):
+                    continue
                 jobs.append(
                     RawJob(
                         provider=self.name,
@@ -88,6 +92,4 @@ class AshbyProvider(Provider):
                         raw={"board": token, "id": job_id},
                     )
                 )
-                if len(jobs) >= self.settings.search.max_jobs_per_provider:
-                    return jobs
-        return jobs
+        return jobs[: self.settings.search.max_jobs_per_provider]

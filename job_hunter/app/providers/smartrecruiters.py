@@ -6,6 +6,7 @@ from app.config import load_named_yaml
 from app.models import RawJob
 from app.processing.date_parser import parse_posted_at
 from app.processing.normalizer import html_to_text
+from app.processing.relevance import is_probably_relevant
 from app.providers.base import Provider
 from app.providers.http import ProviderHttpError
 from app.logging import get_logger
@@ -58,15 +59,19 @@ class SmartRecruitersProvider(Provider):
                         if "REMOTE" in (location or "").upper():
                             remote = True
                         html = item.get("jobAd", {}).get("sections", {}).get("jobDescription", {}).get("text") or ""
+                        title = item.get("name") or ""
+                        text = html_to_text(html) or title
+                        if not is_probably_relevant(title, text):
+                            continue
                         jobs.append(
                             RawJob(
                                 provider=self.name,
                                 external_id=f"{token}:{job_id}",
                                 company=company,
-                                title=item.get("name") or "",
+                                title=title,
                                 location=location,
                                 description_html=html,
-                                description_text=html_to_text(html) or (item.get("name") or ""),
+                                description_text=text,
                                 source_url=item.get("ref") or f"https://jobs.smartrecruiters.com/{token}/{job_id}",
                                 apply_url=item.get("ref"),
                                 posted_at=parse_posted_at(item.get("releasedDate") or item.get("createdOn")),
@@ -79,9 +84,7 @@ class SmartRecruitersProvider(Provider):
                     if len(content) < 100:
                         break
                     offset += 100
-                    if len(jobs) >= self.settings.search.max_jobs_per_provider:
-                        return jobs
             except ProviderHttpError as exc:
                 log.warning("smartrecruiters_board_failed", token=token, error=str(exc))
                 continue
-        return jobs
+        return jobs[: self.settings.search.max_jobs_per_provider]
