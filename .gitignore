@@ -3,6 +3,10 @@
 # virtual env ignore
 dbt_venv/
 
+# local duckdb warehouse (created by dbt)
+*.duckdb
+*.duckdb.wal
+
 # compiled targets ignore
 target/
 dbt_packages/

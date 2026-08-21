@@ -1,0 +1,11 @@
+{
+  "name": "zero (dbt + web gallery)",
+  "install": "bash .cursor/install.sh",
+  "terminals": [
+    {
+      "name": "web-gallery",
+      "command": "python3 -m http.server 8000 --directory web"
+    }
+  ],
+  "ports": [8000]
+}

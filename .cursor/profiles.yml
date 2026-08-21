@@ -1,0 +1,10 @@
+# dbt connection profile for local development.
+# Uses DuckDB so the project builds end-to-end with no external warehouse.
+# The `first` profile name matches `profile:` in dbt_project.yml.
+first:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'dev.duckdb') }}"
+      threads: 4
