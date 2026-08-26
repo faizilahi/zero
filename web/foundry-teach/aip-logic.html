@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AIP Logic — protectChairIfAuthSlips</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .logic { flex: 1; display: flex; min-height: 0; }
+    .blocks {
+      flex: 1;
+      padding: 16px 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--light5);
+    }
+    .block {
+      background: var(--white);
+      border: 1px solid var(--light2);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .block.llm { border-left: 3px solid var(--purple); }
+    .block-h {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    .block-h strong { font-size: 13px; }
+    .prompt {
+      background: var(--light5);
+      border: 1px solid var(--light3);
+      border-radius: 3px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--dark2);
+    }
+    .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .toolchip {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 24px; padding: 0 8px; border-radius: 3px;
+      border: 1px solid var(--light1); background: var(--white); font-size: 12px;
+    }
+    .debug {
+      width: 420px;
+      background: var(--white);
+      border-left: 1px solid var(--light2);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .debug-h {
+      height: 42px; display: flex; align-items: center; padding: 0 14px;
+      border-bottom: 1px solid var(--light2); gap: 8px;
+    }
+    .step {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--light4);
+      font-size: 12.5px;
+    }
+    .step .t { font-size: 11px; font-weight: 600; color: var(--gray3); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+    .objchip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 8px; border: 1px solid #d8def8; background: #eef2ff;
+      border-radius: 3px; font-size: 12px; margin: 3px 4px 0 0;
+    }
+  </style>
+</head>
+<body>
+<div class="workspace">
+  <aside class="rail">
+    <svg class="rail-logo" viewBox="0 0 28 28"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" fill="#4c90f0"/><polygon points="14,7 21,11 21,17.5 14,21.5 7,17.5 7,11" fill="#1c2127"/></svg>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2.2 2 7v7h4.2V9.2h3.6V14H14V7L8 2.2z"/></svg></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2 14 14"/></svg></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h4.2l1.3 1.4H13v8.4H3z"/></svg></div>
+    <div class="rail-btn active"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></div>
+    <div class="rail-spacer"></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4z"/></svg></div>
+    <img class="rail-avatar" src="avatar.png" alt="" />
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumb">
+        <span>AIP Logic</span>
+        <span class="sep">/</span>
+        <span>Healthcare / Oncology</span>
+        <span class="sep">/</span>
+        <b>protectChairIfAuthSlips</b>
+      </div>
+      <span class="badge green"><span class="dot"></span> Released</span>
+      <div class="top-tabs">
+        <div class="top-tab active">Editor</div>
+        <div class="top-tab">Evaluations</div>
+        <div class="top-tab">Automations</div>
+        <div class="top-tab">History</div>
+      </div>
+      <div class="top-right">
+        <div class="who"><img src="avatar.png" alt="" /><span>Author <strong>Faiz Elahi</strong></span></div>
+        <button class="btn minimal">Claude 3.5 Sonnet ▾</button>
+        <button class="btn">Saved</button>
+        <button class="btn primary">Release</button>
+      </div>
+    </header>
+    <div class="logic">
+      <div class="blocks">
+        <div class="block">
+          <div class="block-h"><span class="tag">Inputs</span><strong>atRiskChairs</strong><span class="muted">Object set · InfusionChair</span></div>
+          <div class="muted" style="font-size:12.5px">Filter from Ontology: <span class="mono">authStatus = PENDING AND hoursToInfusion &lt;= 72</span></div>
+        </div>
+
+        <div class="block llm">
+          <div class="block-h"><span class="tag" style="background:#eef0fb;color:#5a4fb0;border-color:#d9dcf3">Use LLM</span><strong>Recommend next best action</strong><span class="muted">block 1</span></div>
+          <div class="prompt">
+            You are the infusion-ops copilot. For each InfusionChair in atRiskChairs, explain the operational risk in one sentence, then choose exactly one governed action:
+            Hold infusion chair if the slot is inside 72 hours and prior auth is still pending; otherwise Chase prior authorization.
+            Cite the object properties you used. Do not invent patients, chairs, or MRNs.
+          </div>
+          <div class="tools">
+            <span class="toolchip">Query objects · InfusionChair</span>
+            <span class="toolchip">Query objects · PriorAuthorization</span>
+            <span class="toolchip">Apply action · Hold infusion chair</span>
+            <span class="toolchip">Apply action · Chase prior authorization</span>
+            <span class="toolchip">Get current date</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-h"><span class="tag act">Apply action</span><strong>Hold infusion chair</strong><span class="muted">sandbox until human confirms</span></div>
+          <div class="row-kv" style="padding-left:0"><span class="k">Parameter</span><span class="v">selectedChair : InfusionChair</span></div>
+          <div class="row-kv" style="padding-left:0"><span class="k">Submission</span><span class="v">Require confirmation in Workshop</span></div>
+          <div class="row-kv" style="padding-left:0"><span class="k">Edits</span><span class="v mono">authStatus → HELD &nbsp; riskFlag → HELD_T72H</span></div>
+        </div>
+
+        <div class="block">
+          <div class="block-h"><span class="tag">Output</span><strong>recommendation</strong><span class="muted">String + staged Ontology edits</span></div>
+        </div>
+      </div>
+
+      <aside class="debug">
+        <div class="debug-h">
+          <strong>Debugger</strong>
+          <span class="muted">Last run 10:14</span>
+          <button class="btn primary" style="margin-left:auto;height:26px">Run</button>
+        </div>
+        <div class="step">
+          <div class="t">Input</div>
+          Object set atRiskChairs · 4 InfusionChair objects
+        </div>
+        <div class="step">
+          <div class="t">Tool · Query objects</div>
+          Filter InfusionChair where hoursToInfusion &lt;= 72 and authStatus = PENDING
+          <div>
+            <span class="objchip">CH-12B · Thu 14:00 · 68h</span>
+            <span class="objchip">CH-14A · Thu 09:30 · 63h</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="t">Chain of thought</div>
+          CH-12B is Thursday 14:00 with prior auth still PENDING at 68 hours. Hold protects the chair; chasing auth is the parallel path. No patient identifiers generated — used ontology properties only.
+        </div>
+        <div class="step">
+          <div class="t">Tool · Apply action (sandbox)</div>
+          <strong>Hold infusion chair</strong> on CH-12B<br>
+          <span class="ok">Staged · waiting for operator confirmation</span>
+        </div>
+        <div class="step">
+          <div class="t">Safety</div>
+          Grounding: Healthcare / Oncology ontology<br>
+          Hallucinated objects: <strong class="ok">0</strong><br>
+          Writes to source systems: blocked until Workshop submit
+        </div>
+        <div class="step">
+          <div class="t">Evaluations</div>
+          12 test cases · 12 passed · last eval today
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</body>
+</html>

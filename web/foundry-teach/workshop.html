@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Workshop — Infusion Ops Board</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .ws { flex: 1; display: flex; min-height: 0; }
+    .mod {
+      flex: 1;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #eef1f4;
+      min-width: 0;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .kpi { padding: 12px 14px; }
+    .kpi .n { font-size: 26px; font-weight: 650; letter-spacing: -0.03em; }
+    .kpi .l { font-size: 12px; color: var(--gray2); margin-top: 2px; }
+    .widget { padding: 0; overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+    .widget-h {
+      height: 40px; display: flex; align-items: center; padding: 0 12px; gap: 8px;
+      border-bottom: 1px solid var(--light2);
+    }
+    .btns { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--light3); }
+    .cfg {
+      width: 360px;
+      background: var(--white);
+      border-left: 1px solid var(--light2);
+      display: flex; flex-direction: column; flex-shrink: 0;
+    }
+    .cfg-h {
+      height: 42px; display: flex; align-items: center; padding: 0 14px;
+      border-bottom: 1px solid var(--light2); font-weight: 600;
+    }
+    .cfg-sec { padding: 10px 14px 6px; border-bottom: 1px solid var(--light4); }
+    .field { margin-bottom: 8px; }
+    .field label { display: block; font-size: 11px; font-weight: 600; color: var(--gray3); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+    .field .box {
+      height: 28px; border: 1px solid var(--light1); border-radius: 3px;
+      padding: 0 8px; display: flex; align-items: center; font-size: 12.5px; background: var(--light5);
+    }
+  </style>
+</head>
+<body>
+<div class="workspace">
+  <aside class="rail">
+    <svg class="rail-logo" viewBox="0 0 28 28"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" fill="#4c90f0"/><polygon points="14,7 21,11 21,17.5 14,21.5 7,17.5 7,11" fill="#1c2127"/></svg>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2.2 2 7v7h4.2V9.2h3.6V14H14V7L8 2.2z"/></svg></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2 14 14"/></svg></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h4.2l1.3 1.4H13v8.4H3z"/></svg></div>
+    <div class="rail-btn active"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></div>
+    <div class="rail-spacer"></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4z"/></svg></div>
+    <img class="rail-avatar" src="avatar.png" alt="" />
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumb">
+        <span>Workshop</span>
+        <span class="sep">/</span>
+        <span>Healthcare / Oncology</span>
+        <span class="sep">/</span>
+        <b>Infusion Ops Board</b>
+      </div>
+      <span class="badge blue">Editing</span>
+      <div class="top-right">
+        <div class="who"><img src="avatar.png" alt="" /><span>Module by <strong>Faiz Elahi</strong></span></div>
+        <button class="btn">View</button>
+        <button class="btn">Save</button>
+        <button class="btn primary">Save and publish</button>
+      </div>
+    </header>
+    <div class="ws">
+      <div class="mod">
+        <div class="kpis">
+          <div class="card kpi"><div class="n">18</div><div class="l">InfusionChair objects today</div></div>
+          <div class="card kpi"><div class="n" style="color:var(--warning)">4</div><div class="l">authStatus = PENDING · ≤ 72h</div></div>
+          <div class="card kpi"><div class="n" style="color:var(--blue5)">1</div><div class="l">AIP staged hold (sandbox)</div></div>
+          <div class="card kpi"><div class="n" style="color:var(--success)">100%</div><div class="l">Pipeline protect_chair_infusion</div></div>
+        </div>
+        <div class="card widget">
+          <div class="widget-h">
+            <strong>Object Table · InfusionChair</strong>
+            <span class="tag obj">var_at_risk_chairs</span>
+            <span class="muted">Active object → var_selected_chair</span>
+          </div>
+          <table class="data">
+            <thead>
+              <tr>
+                <th></th>
+                <th>chairId</th>
+                <th>slotStart</th>
+                <th>authStatus</th>
+                <th>hoursToInfusion</th>
+                <th>riskFlag</th>
+                <th>requires → PriorAuthorization</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="sel">
+                <td>●</td>
+                <td class="mono">CH-12B</td>
+                <td>Thu 14:00</td>
+                <td class="warn">PENDING</td>
+                <td>68</td>
+                <td>AUTH_SLIP_T72H</td>
+                <td>PA-88421 · pending 4d</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td class="mono">CH-14A</td>
+                <td>Thu 09:30</td>
+                <td class="warn">PENDING</td>
+                <td>63</td>
+                <td>AUTH_SLIP_T72H</td>
+                <td>PA-88418 · pending 2d</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td class="mono">CH-07C</td>
+                <td>Thu 11:00</td>
+                <td class="warn">PENDING</td>
+                <td>71</td>
+                <td>AUTH_SLIP_T72H</td>
+                <td>PA-88390 · pending 6d</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td class="mono">CH-03A</td>
+                <td>Fri 10:15</td>
+                <td class="warn">PENDING</td>
+                <td>54</td>
+                <td>AUTH_SLIP_T72H</td>
+                <td>PA-88502 · pending 1d</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="btns">
+            <button class="btn primary">Hold infusion chair</button>
+            <button class="btn">Chase prior authorization</button>
+            <span class="muted" style="margin-left:8px;font-size:12px">On click → Action type · parameter default = Object table active object</span>
+          </div>
+        </div>
+      </div>
+      <aside class="cfg">
+        <div class="cfg-h">Widget setup · Object Table</div>
+        <div class="cfg-sec">
+          <div class="field"><label>Layout</label><div class="box">Fill container</div></div>
+        </div>
+        <div class="cfg-sec">
+          <div class="field"><label>Object set</label><div class="box">var_at_risk_chairs · InfusionChair</div></div>
+          <div class="field"><label>Active object</label><div class="box">var_selected_chair</div></div>
+          <div class="muted" style="font-size:12px;padding-bottom:6px">Object set filter: authStatus = PENDING AND hoursToInfusion ≤ 72</div>
+        </div>
+        <div class="cfg-sec">
+          <div class="field"><label>Columns</label></div>
+          <div class="muted" style="font-size:12.5px;line-height:1.7">
+            chairId (title key)<br>
+            slotStart<br>
+            authStatus<br>
+            hoursToInfusion<br>
+            riskFlag<br>
+            Linked: requires → PriorAuthorization
+          </div>
+        </div>
+        <div class="cfg-sec">
+          <div class="field"><label>Right-click menu</label><div class="box">Customize · 2 items</div></div>
+          <div style="font-size:12.5px;line-height:1.6;padding-bottom:6px">
+            Hold infusion chair → Action<br>
+            Chase prior authorization → Action<br>
+            Parameter default: right-clicked object
+          </div>
+        </div>
+        <div class="cfg-sec">
+          <div class="field"><label>Button group · On click</label></div>
+          <div style="font-size:12.5px;line-height:1.6">
+            Hold infusion chair → Action type<br>
+            Parameter: selectedChair = var_selected_chair<br>
+            <span class="muted">Same action AIP staged in sandbox</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</body>
+</html>

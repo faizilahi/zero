@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pipeline Builder — ProtectChair</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .graph-tools {
+      height: 40px;
+      background: var(--white);
+      border-bottom: 1px solid var(--light2);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .tool {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--gray1);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool:hover { background: var(--light4); }
+    .tool.solid { border-color: var(--light1); background: var(--white); }
+    .vdiv { width: 1px; height: 18px; background: var(--light2); margin: 0 6px; }
+    .graph-wrap { flex: 1; display: flex; min-height: 0; }
+    .canvas {
+      flex: 1;
+      position: relative;
+      background:
+        radial-gradient(circle, #d8dce2 1px, transparent 1.2px) 0 0 / 22px 22px,
+        #eef0f3;
+      overflow: hidden;
+    }
+    .node {
+      position: absolute;
+      width: 228px;
+      background: var(--white);
+      border: 1px solid var(--light1);
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(16,22,26,.06);
+    }
+    .node.sel {
+      border-color: var(--blue4);
+      box-shadow: 0 0 0 2px rgba(45,114,210,.28), 0 1px 2px rgba(16,22,26,.06);
+    }
+    .node-h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 6px;
+    }
+    .nicon {
+      width: 22px; height: 22px; border-radius: 3px;
+      display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;
+    }
+    .nicon.ds { background: #0d8a80; }
+    .nicon.tf { background: #5a4fb0; }
+    .nicon.ot { background: #215db0; }
+    .ntitle { font-weight: 600; font-size: 12.5px; color: var(--dark2); }
+    .nsub { font-size: 11px; color: var(--gray3); }
+    .node-b { padding: 0 10px 8px; }
+    .pseudo {
+      background: var(--light5);
+      border: 1px solid var(--light3);
+      border-radius: 3px;
+      padding: 7px 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--gray1);
+    }
+    .pseudo em { color: var(--blue5); font-style: normal; }
+    .outputs {
+      width: 320px;
+      background: var(--white);
+      border-left: 1px solid var(--light2);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .out-tabs { display: flex; border-bottom: 1px solid var(--light2); }
+    .out-tab {
+      flex: 1; height: 36px; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: var(--gray2); border-bottom: 2px solid transparent; gap: 6px;
+    }
+    .out-tab.active { color: var(--blue5); font-weight: 600; border-bottom-color: var(--blue5); }
+    .out-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--light4);
+    }
+    .out-item .path { font-size: 11px; color: var(--gray3); margin-top: 2px; }
+    .preview {
+      height: 248px;
+      background: var(--white);
+      border-top: 1px solid var(--light2);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .prev-h {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 10px;
+      border-bottom: 1px solid var(--light3);
+    }
+    .prev-h input {
+      height: 26px; border: 1px solid var(--light1); border-radius: 3px;
+      padding: 0 8px; width: 220px; font-size: 12px; color: var(--gray2); background: var(--light5);
+    }
+    .prev-body { flex: 1; overflow: hidden; }
+  </style>
+</head>
+<body>
+<div class="workspace">
+  <aside class="rail">
+    <svg class="rail-logo" viewBox="0 0 28 28" aria-hidden="true">
+      <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" fill="#4c90f0"/>
+      <polygon points="14,7 21,11 21,17.5 14,21.5 7,17.5 7,11" fill="#1c2127"/>
+    </svg>
+    <div class="rail-btn" title="Home"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2.2 2 7v7h4.2V9.2h3.6V14H14V7L8 2.2z"/></svg></div>
+    <div class="rail-btn" title="Search"><svg class="icon-16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2 14 14"/></svg></div>
+    <div class="rail-btn" title="Files"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h4.2l1.3 1.4H13v8.4H3z"/></svg></div>
+    <div class="rail-btn active" title="Applications"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></div>
+    <div class="rail-spacer"></div>
+    <div class="rail-btn" title="AIP Assist"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4z"/></svg></div>
+    <img class="rail-avatar" src="avatar.png" alt="" />
+  </aside>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="crumb">
+        <span>Healthcare / Oncology</span>
+        <span class="sep">/</span>
+        <b>protect_chair_infusion</b>
+      </div>
+      <span class="badge gray">Pipeline Builder</span>
+      <div class="top-tabs">
+        <div class="top-tab active">Edit</div>
+        <div class="top-tab">Proposals</div>
+        <div class="top-tab">History</div>
+      </div>
+      <div class="top-right">
+        <div class="who">
+          <img src="avatar.png" alt="" />
+          <span>Owner <strong>Faiz Elahi</strong></span>
+        </div>
+        <button class="btn minimal">main ▾</button>
+        <button class="btn">Saved</button>
+        <button class="btn">Share</button>
+        <button class="btn primary">Deploy</button>
+      </div>
+    </header>
+
+    <div class="graph-tools">
+      <button class="tool solid">+ Add data</button>
+      <button class="tool">Parameters</button>
+      <button class="tool">Transform</button>
+      <button class="tool">Edit</button>
+      <div class="vdiv"></div>
+      <button class="tool">Layout</button>
+      <button class="tool">Legend</button>
+      <div class="vdiv"></div>
+      <span class="muted" style="font-size:12px;margin-left:4px">Checks passed · 3 outputs · last preview 2s</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--gray3)">Zoom 90%</span>
+    </div>
+
+    <div class="graph-wrap">
+      <div class="canvas">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 1540 540" preserveAspectRatio="none">
+          <path d="M248 78 C 330 78, 330 118, 412 150" fill="none" stroke="#8f99a8" stroke-width="1.6"/>
+          <path d="M248 268 C 330 268, 330 200, 412 176" fill="none" stroke="#8f99a8" stroke-width="1.6"/>
+          <path d="M248 458 C 360 458, 360 310, 680 248" fill="none" stroke="#8f99a8" stroke-width="1.6"/>
+          <path d="M640 176 C 720 176, 720 214, 802 228" fill="none" stroke="#8f99a8" stroke-width="1.6"/>
+          <path d="M1030 248 C 1110 248, 1110 90, 1192 78" fill="none" stroke="#2d72d2" stroke-width="1.6"/>
+          <path d="M1030 248 C 1110 248, 1110 400, 1192 418" fill="none" stroke="#2d72d2" stroke-width="1.6"/>
+        </svg>
+
+        <div class="node" style="left:24px;top:28px">
+          <div class="node-h">
+            <div class="nicon ds"><svg class="icon-14" viewBox="0 0 16 16" fill="currentColor"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/></svg></div>
+            <div>
+              <div class="ntitle">epic_clarity_orders</div>
+              <div class="nsub">Dataset · Epic Clarity</div>
+            </div>
+          </div>
+        </div>
+        <div class="node" style="left:24px;top:218px">
+          <div class="node-h">
+            <div class="nicon ds"><svg class="icon-14" viewBox="0 0 16 16" fill="currentColor"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/></svg></div>
+            <div>
+              <div class="ntitle">epic_caboodle_encounters</div>
+              <div class="nsub">Dataset · Epic Caboodle</div>
+            </div>
+          </div>
+        </div>
+        <div class="node" style="left:24px;top:408px">
+          <div class="node-h">
+            <div class="nicon ds"><svg class="icon-14" viewBox="0 0 16 16" fill="currentColor"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/></svg></div>
+            <div>
+              <div class="ntitle">payer_prior_auth</div>
+              <div class="nsub">Dataset · payer portal extract</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="node" style="left:412px;top:118px">
+          <div class="node-h">
+            <div class="nicon tf"><svg class="icon-14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v2H9.5v8h-3V5H2z"/></svg></div>
+            <div>
+              <div class="ntitle">join_order_to_encounter</div>
+              <div class="nsub">Join · order_id = encounter.order_id</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="node sel" style="left:802px;top:188px;width:250px">
+          <div class="node-h">
+            <div class="nicon tf"><svg class="icon-14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v2H9.5v8h-3V5H2z"/></svg></div>
+            <div>
+              <div class="ntitle">flag_auth_risk_t72h</div>
+              <div class="nsub">Filter · selected</div>
+            </div>
+          </div>
+          <div class="node-b">
+            <div class="pseudo">
+              <em>Filter rows</em> where<br>
+              hours_to_infusion &lt;= 72<br>
+              AND auth_status = 'PENDING'
+            </div>
+          </div>
+        </div>
+
+        <div class="node" style="left:1192px;top:28px">
+          <div class="node-h">
+            <div class="nicon ds"><svg class="icon-14" viewBox="0 0 16 16" fill="currentColor"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/></svg></div>
+            <div>
+              <div class="ntitle">chair_risk_mart</div>
+              <div class="nsub">Dataset output</div>
+            </div>
+          </div>
+        </div>
+        <div class="node" style="left:1192px;top:368px">
+          <div class="node-h">
+            <div class="nicon ot"><svg class="icon-14" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6"/></svg></div>
+            <div>
+              <div class="ntitle">InfusionChair</div>
+              <div class="nsub">Object type output</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="outputs">
+        <div class="out-tabs">
+          <div class="out-tab">Datasets</div>
+          <div class="out-tab active">Object types</div>
+          <div class="out-tab">Link types</div>
+        </div>
+        <div class="panel-title">Pipeline outputs</div>
+        <div class="out-item">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="tag obj">Object type</span>
+            <strong>InfusionChair</strong>
+          </div>
+          <div class="path">Ontology · Healthcare / Oncology</div>
+          <div class="path" style="margin-top:6px">Backed by <span class="mono">flag_auth_risk_t72h</span></div>
+          <div class="path">Primary key mapped: <span class="mono">chair_id</span> → <span class="mono">chairId</span></div>
+        </div>
+        <div class="out-item">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="tag obj">Object type</span>
+            <strong>PriorAuthorization</strong>
+          </div>
+          <div class="path">Link output: InfusionChair <em>requires</em> PriorAuthorization</div>
+        </div>
+        <div class="panel-title">Build requirements</div>
+        <div class="row-kv"><span class="k">Compute</span><span class="v">Default</span></div>
+        <div class="row-kv"><span class="k">Schedule</span><span class="v">Every 15 min</span></div>
+        <div class="row-kv"><span class="k">Checks</span><span class="v ok">All passed</span></div>
+        <div class="row-kv"><span class="k">Markings</span><span class="v">PHI · Healthcare</span></div>
+      </aside>
+    </div>
+
+    <section class="preview">
+      <div class="prev-h">
+        <strong>flag_auth_risk_t72h</strong>
+        <span class="tag sql">Preview</span>
+        <span class="muted">6 columns · 4 rows in sample · runs logic from raw inputs to this node</span>
+        <input value="Search columns" readonly />
+        <span style="margin-left:auto" class="muted">Open dataset ↗</span>
+      </div>
+      <div class="prev-body">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>chair_id</th>
+              <th>slot_start</th>
+              <th>patient_mrn_hash</th>
+              <th>auth_status</th>
+              <th>hours_to_infusion</th>
+              <th>risk_flag</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="sel">
+              <td class="mono">CH-12B</td>
+              <td>Thu 14:00</td>
+              <td class="mono">a91c…e2</td>
+              <td><span class="warn">PENDING</span></td>
+              <td>68</td>
+              <td>AUTH_SLIP_T72H</td>
+            </tr>
+            <tr>
+              <td class="mono">CH-14A</td>
+              <td>Thu 09:30</td>
+              <td class="mono">c02f…91</td>
+              <td><span class="warn">PENDING</span></td>
+              <td>63</td>
+              <td>AUTH_SLIP_T72H</td>
+            </tr>
+            <tr>
+              <td class="mono">CH-07C</td>
+              <td>Thu 11:00</td>
+              <td class="mono">b77a…04</td>
+              <td><span class="warn">PENDING</span></td>
+              <td>71</td>
+              <td>AUTH_SLIP_T72H</td>
+            </tr>
+            <tr>
+              <td class="mono">CH-03A</td>
+              <td>Fri 10:15</td>
+              <td class="mono">e14d…88</td>
+              <td><span class="warn">PENDING</span></td>
+              <td>54</td>
+              <td>AUTH_SLIP_T72H</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

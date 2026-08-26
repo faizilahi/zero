@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ontology Manager — InfusionChair</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .oma { flex: 1; display: flex; min-height: 0; }
+    .res-list {
+      width: 268px;
+      background: var(--white);
+      border-right: 1px solid var(--light2);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .res-search {
+      padding: 10px;
+      border-bottom: 1px solid var(--light3);
+    }
+    .res-search input {
+      width: 100%; height: 30px; border: 1px solid var(--light1);
+      border-radius: 3px; padding: 0 10px; font-size: 12px; background: var(--light5);
+      color: var(--gray2);
+    }
+    .res-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px; font-size: 13px; color: var(--dark2);
+      border-left: 3px solid transparent;
+    }
+    .res-row.sel { background: var(--blue1); border-left-color: var(--blue5); font-weight: 600; }
+    .otype-dot {
+      width: 18px; height: 18px; border-radius: 3px; display: flex;
+      align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 700;
+    }
+    .page-nav {
+      width: 168px;
+      background: var(--light5);
+      border-right: 1px solid var(--light2);
+      padding: 12px 8px;
+      flex-shrink: 0;
+    }
+    .page-nav a {
+      display: block; padding: 7px 10px; border-radius: 3px;
+      color: var(--gray1); font-size: 13px; text-decoration: none;
+    }
+    .page-nav a.sel { background: var(--white); color: var(--blue5); font-weight: 600; box-shadow: 0 0 0 1px var(--light2); }
+    .oma-main {
+      flex: 1; overflow: hidden; padding: 18px 22px;
+      display: flex; flex-direction: column; gap: 14px; background: var(--light5);
+    }
+    .meta-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px 24px;
+      padding: 12px 14px;
+    }
+    .meta-grid .lab { font-size: 11px; color: var(--gray3); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+    .meta-grid .val { font-size: 13px; margin-top: 3px; }
+    .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; min-height: 0; flex: 1; }
+    .link-canvas {
+      height: 250px; position: relative;
+      background: radial-gradient(circle, #d8dce2 1px, transparent 1.2px) 0 0 / 18px 18px, #f3f5f7;
+    }
+    .oc {
+      position: absolute; background: #fff; border: 1px solid var(--light1); border-radius: 4px;
+      padding: 8px 10px; min-width: 140px; box-shadow: 0 1px 2px rgba(16,22,26,.05);
+    }
+    .oc.sel { border-color: var(--blue4); box-shadow: 0 0 0 2px rgba(45,114,210,.25); }
+    .oc .nm { font-weight: 600; font-size: 12.5px; }
+    .oc .lk { font-size: 11px; color: var(--gray3); }
+    .act-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid var(--light4); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+<div class="workspace">
+  <aside class="rail">
+    <svg class="rail-logo" viewBox="0 0 28 28"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" fill="#4c90f0"/><polygon points="14,7 21,11 21,17.5 14,21.5 7,17.5 7,11" fill="#1c2127"/></svg>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2.2 2 7v7h4.2V9.2h3.6V14H14V7L8 2.2z"/></svg></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2 14 14"/></svg></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h4.2l1.3 1.4H13v8.4H3z"/></svg></div>
+    <div class="rail-btn active"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></div>
+    <div class="rail-spacer"></div>
+    <div class="rail-btn"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4z"/></svg></div>
+    <img class="rail-avatar" src="avatar.png" alt="" />
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumb">
+        <span>Ontology Manager</span>
+        <span class="sep">/</span>
+        <span>Healthcare / Oncology</span>
+        <span class="sep">/</span>
+        <b>InfusionChair</b>
+      </div>
+      <span class="badge green"><span class="dot"></span> Active</span>
+      <div class="top-right">
+        <div class="who"><img src="avatar.png" alt="" /><span>Edited by <strong>Faiz Elahi</strong></span></div>
+        <button class="btn minimal">main ▾</button>
+        <button class="btn">+ New</button>
+        <button class="btn primary">Save to Ontology</button>
+      </div>
+    </header>
+    <div class="oma">
+      <aside class="res-list">
+        <div class="res-search"><input value="Search object types" readonly /></div>
+        <div class="panel-title">Object types · 8</div>
+        <div class="res-row"><span class="otype-dot" style="background:#c87619">P</span> Patient</div>
+        <div class="res-row sel"><span class="otype-dot" style="background:#215db0">C</span> InfusionChair</div>
+        <div class="res-row"><span class="otype-dot" style="background:#00a396">A</span> PriorAuthorization</div>
+        <div class="res-row"><span class="otype-dot" style="background:#238551">E</span> Encounter</div>
+        <div class="res-row"><span class="otype-dot" style="background:#7961db">O</span> Order</div>
+        <div class="res-row"><span class="otype-dot" style="background:#cd4246">L</span> Claim</div>
+        <div class="res-row"><span class="otype-dot" style="background:#5f6b7c">V</span> Provider</div>
+        <div class="res-row"><span class="otype-dot" style="background:#2d72d2">N</span> Nurse</div>
+      </aside>
+      <nav class="page-nav">
+        <a class="sel" href="#">Overview</a>
+        <a href="#">Properties</a>
+        <a href="#">Datasources</a>
+        <a href="#">Indexes</a>
+        <a href="#">Action types</a>
+        <a href="#">Link types</a>
+        <a href="#">Roles</a>
+        <a href="#">Dependents</a>
+        <a href="#">Usage</a>
+      </nav>
+      <main class="oma-main">
+        <div class="card">
+          <div class="meta-grid">
+            <div><div class="lab">Display name</div><div class="val"><strong>Infusion chair</strong></div></div>
+            <div><div class="lab">API name</div><div class="val mono">InfusionChair</div></div>
+            <div><div class="lab">Group</div><div class="val">Healthcare / Oncology</div></div>
+            <div><div class="lab">Visibility</div><div class="val">Normal · Ontology-wide</div></div>
+            <div><div class="lab">Primary key</div><div class="val mono">chairId</div></div>
+            <div><div class="lab">Title key</div><div class="val mono">displayLabel</div></div>
+            <div><div class="lab">Backing dataset</div><div class="val mono">/Oncology/chair_risk_mart</div></div>
+            <div><div class="lab">Objects indexed</div><div class="val">18 today · 4 at risk</div></div>
+          </div>
+          <div style="padding:0 14px 12px;font-size:13px;color:var(--gray1)">
+            An infusion chair slot on a given day. Backed by Pipeline Builder <span class="mono">protect_chair_infusion</span>.
+            Used by Workshop <em>Infusion Ops</em> and AIP Logic <span class="mono">protectChairIfAuthSlips</span>.
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card" style="padding:12px 14px;display:flex;flex-direction:column">
+            <div class="section-h">Properties <span class="muted" style="font-weight:500">6 mapped from chair_risk_mart</span></div>
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Type</th>
+                  <th>Keys</th>
+                  <th>Backing column</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">chairId</td><td>String</td><td>Primary</td><td class="mono">chair_id</td></tr>
+                <tr><td class="mono">displayLabel</td><td>String</td><td>Title</td><td class="mono">chair_id + slot_start</td></tr>
+                <tr><td class="mono">slotStart</td><td>Timestamp</td><td></td><td class="mono">slot_start</td></tr>
+                <tr><td class="mono">authStatus</td><td>String</td><td></td><td class="mono">auth_status</td></tr>
+                <tr><td class="mono">hoursToInfusion</td><td>Integer</td><td></td><td class="mono">hours_to_infusion</td></tr>
+                <tr><td class="mono">riskFlag</td><td>String</td><td></td><td class="mono">risk_flag</td></tr>
+              </tbody>
+            </table>
+            <div class="section-h" style="margin-top:14px">Action types</div>
+            <div class="act-row"><span class="tag act">Action</span> <strong>Hold infusion chair</strong> <span class="muted">Edits authStatus → HELD · parameter: InfusionChair</span></div>
+            <div class="act-row"><span class="tag act">Action</span> <strong>Chase prior authorization</strong> <span class="muted">Side effect: notify auth team · submission criteria: PENDING</span></div>
+          </div>
+          <div class="card" style="padding:12px 14px;display:flex;flex-direction:column">
+            <div class="section-h">Link type graph</div>
+            <div class="link-canvas">
+              <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 520 250" preserveAspectRatio="none">
+                <path d="M250 120 L 90 48" stroke="#8f99a8" fill="none" stroke-width="1.5"/>
+                <path d="M250 120 L 430 48" stroke="#8f99a8" fill="none" stroke-width="1.5"/>
+                <path d="M250 148 L 250 200" stroke="#8f99a8" fill="none" stroke-width="1.5"/>
+              </svg>
+              <div class="oc" style="left:24px;top:18px"><div class="nm">Patient</div><div class="lk">reservedFor ←</div></div>
+              <div class="oc" style="right:24px;top:18px"><div class="nm">PriorAuthorization</div><div class="lk">→ requires</div></div>
+              <div class="oc sel" style="left:190px;top:100px"><div class="nm">InfusionChair</div><div class="lk">this object type</div></div>
+              <div class="oc" style="left:190px;top:198px"><div class="nm">Encounter</div><div class="lk">→ bookedOn</div></div>
+            </div>
+            <div class="section-h" style="margin-top:12px">Dependents</div>
+            <div class="act-row"><span class="tag">Workshop</span> Infusion Ops Board</div>
+            <div class="act-row"><span class="tag">AIP Logic</span> protectChairIfAuthSlips</div>
+            <div class="act-row"><span class="tag">Pipeline Builder</span> protect_chair_infusion</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+</body>
+</html>
