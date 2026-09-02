@@ -1,0 +1,4 @@
+# dbt with a zero-dependency local DuckDB warehouse.
+# DuckDB lets `dbt run`/`dbt test` work fully locally with no external database.
+dbt-core~=1.12.0
+dbt-duckdb~=1.11.0
